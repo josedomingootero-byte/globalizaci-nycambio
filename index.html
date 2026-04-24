@@ -1,0 +1,163 @@
+<style>
+    :root {
+        --dark-navy: #0f172a;
+        --accent-blue: #3b82f6;
+        --soft-bg: #f8fafc;
+        --white: #ffffff;
+    }
+
+    .u4-radar-container {
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        width: 100%;
+        max-width: 950px;
+        height: 590px;
+        margin: auto;
+        border: 2px solid var(--dark-navy);
+        border-radius: 15px;
+        background: var(--soft-bg);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    .u4-radar-header {
+        background: var(--dark-navy);
+        color: white;
+        padding: 12px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .u4-radar-header h2 { margin: 0; font-size: 1.1rem; text-transform: uppercase; }
+
+    .u4-content-layout {
+        display: flex;
+        flex: 1;
+        padding: 15px;
+        gap: 15px;
+        overflow: hidden;
+    }
+
+    /* Menú Lateral (Radar de 8 categorías) */
+    .radar-menu {
+        flex: 0 0 280px;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .radar-btn {
+        background: var(--white);
+        border: 1px solid #cbd5e1;
+        padding: 10px;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-align: left;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .radar-btn:hover { background: #eff6ff; border-color: var(--accent-blue); }
+    .radar-btn.active { background: var(--accent-blue); color: white; border-color: var(--dark-navy); }
+
+    /* Ventana de Información Central */
+    .info-display {
+        flex: 1;
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #cbd5e1;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .info-pane { display: none; animation: slideIn 0.4s ease-out; }
+    .info-pane.active { display: block; }
+
+    .category-title { color: var(--accent-blue); border-bottom: 2px solid #e2e8f0; padding-bottom: 5px; margin-bottom: 10px; font-size: 1.2rem; }
+    .concept-box { background: #f1f5f9; padding: 10px; border-radius: 6px; margin-bottom: 10px; font-size: 0.9rem; border-left: 4px solid var(--dark-navy); }
+    .example-box { background: #dcfce7; padding: 10px; border-radius: 6px; font-size: 0.9rem; border-left: 4px solid #16a34a; }
+    .example-box strong { color: #166534; }
+
+    @keyframes slideIn { from { opacity: 0; transform: translateX(10px); } to { opacity: 1; transform: translateX(0); } }
+</style>
+
+<div class="u4-radar-container">
+    <div class="u4-radar-header">
+        <h2>Globalización y Cambio: Entorno de Organizaciones Públicas</h2>
+    </div>
+
+    <div class="u4-content-layout">
+        <div class="radar-menu">
+            <button class="radar-btn active" onclick="showTab(event, 'c1')"><span>1.</span> Transformación de Procesos</button>
+            <button class="radar-btn" onclick="showTab(event, 'c2')"><span>2.</span> Colaboración Interorg.</button>
+            <button class="radar-btn" onclick="showTab(event, 'c3')"><span>3.</span> Capital Humano</button>
+            <button class="radar-btn" onclick="showTab(event, 'c4')"><span>4.</span> Calidad Continua</button>
+            <button class="radar-btn" onclick="showTab(event, 'c5')"><span>5.</span> Aprendizaje Org.</button>
+            <button class="radar-btn" onclick="showTab(event, 'c6')"><span>6.</span> Gestión del Bienestar</button>
+            <button class="radar-btn" onclick="showTab(event, 'c7')"><span>7.</span> Adm. Participativa</button>
+            <button class="radar-btn" onclick="showTab(event, 'c8')"><span>8.</span> Sostenibilidad</button>
+        </div>
+
+        <div class="info-display">
+            <div id="c1" class="info-pane active">
+                <div class="category-title">Transformación de Procesos</div>
+                <div class="concept-box">Reingeniería, Downsizing, JIT (Just in Time). Buscan la eficiencia radical y la eliminación de pasos innecesarios.</div>
+                <div class="example-box"><strong>Ejemplo Público:</strong> Simplificación de trámites en GOV.CO y eliminación de requisitos redundantes.</div>
+            </div>
+            <div id="c2" class="info-pane">
+                <div class="category-title">Colaboración Interorganizacional</div>
+                <div class="concept-box">Outsourcing, Benchmarking. Alianzas estratégicas para aprender de las mejores prácticas de otros.</div>
+                <div class="example-box"><strong>Ejemplo Público:</strong> Convenios entre Alcaldías del Caribe para compartir tecnologías de gestión catastral.</div>
+            </div>
+            <div id="c3" class="info-pane">
+                <div class="category-title">Capital Humano</div>
+                <div class="concept-box">Outplacement, Empowerment, Diversidad. Delegar autoridad y gestionar la salida o inclusión de personal con dignidad.</div>
+                <div class="example-box"><strong>Ejemplo Público:</strong> Protocolo de Bienestar del Servidor Público del DAFP centrado en el empoderamiento laboral.</div>
+            </div>
+            <div id="c4" class="info-pane">
+                <div class="category-title">Calidad Continua</div>
+                <div class="concept-box">Kaizen. Filosofía de mejora diaria, paso a paso, involucrando a todos los niveles de la organización.</div>
+                <div class="example-box"><strong>Ejemplo Público:</strong> Mejora continua en el Sistema de Gestión de Calidad bajo la norma NTCGP 1000.</div>
+            </div>
+            <div id="c5" class="info-pane">
+                <div class="category-title">Aprendizaje Organizacional</div>
+                <div class="concept-box">Modelos de aprendizaje. La organización genera conocimiento a partir de sus experiencias y errores.</div>
+                <div class="example-box"><strong>Ejemplo Público:</strong> La ESAP y sus programas de formación continua para la profesionalización de servidores.</div>
+            </div>
+            <div id="c6" class="info-pane">
+                <div class="category-title">Gestión del Bienestar</div>
+                <div class="concept-box">Gestión del estrés, salud laboral, equilibrio de tiempo. El bienestar como motor de productividad.</div>
+                <div class="example-box"><strong>Ejemplo Público:</strong> Resolución 2404 de 2019 del Ministerio de Trabajo sobre evaluación de factores de riesgo psicosocial.</div>
+            </div>
+            <div id="c7" class="info-pane">
+                <div class="category-title">Administración Participativa</div>
+                <div class="concept-box">Inclusión de los interesados en la toma de decisiones para legitimar la gestión pública.</div>
+                <div class="example-box"><strong>Ejemplo Público:</strong> Cabildos abiertos y mecanismos de participación ciudadana definidos en la Ley 134 de 1994.</div>
+            </div>
+            <div id="c8" class="info-pane">
+                <div class="category-title">Sostenibilidad</div>
+                <div class="concept-box">Procesos sustentables. Integración de la variable ambiental en toda la cadena de valor institucional.</div>
+                <div class="example-box"><strong>Ejemplo Público:</strong> Política de Gestión Ambiental y Plan de Acción de las entidades del Distrito de Cartagena.</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function showTab(evt, tabId) {
+        let panes = document.getElementsByClassName("info-pane");
+        for (let pane of panes) { pane.classList.remove("active"); }
+
+        let btns = document.getElementsByClassName("radar-btn");
+        for (let btn of btns) { btn.classList.remove("active"); }
+
+        document.getElementById(tabId).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
